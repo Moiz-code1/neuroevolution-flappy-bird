@@ -100,8 +100,12 @@ def mutate(x, cfg, rng):
     return x + mask * rng.normal(0, cfg.mutation_sigma, x.shape)
 
 
-def run(cfg, seed, log_genomes_at=()):
-    """Run one GA (or random search). Returns per-generation log rows + best genome."""
+def run(cfg, seed, log_genomes_at=(), on_generation=None):
+    """Run one GA (or random search). Returns per-generation log rows + best genome.
+
+    on_generation(gen, population) is called once per generation (used for the video);
+    it does not change the results.
+    """
     rng = np.random.default_rng(seed)
     genes = n_weights(cfg.hidden)
     pop = rng.normal(0, cfg.init_sigma, (cfg.pop_size, genes))
@@ -123,6 +127,8 @@ def run(cfg, seed, log_genomes_at=()):
             "mean_pipes": float(pipes.mean()),
             "best_so_far": float(best_fit),
         })
+        if on_generation is not None:
+            on_generation(gen + 1, pop.copy())
         if gen + 1 in log_genomes_at:
             snapshots[gen + 1] = pop[i].copy()
 

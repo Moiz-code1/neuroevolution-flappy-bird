@@ -1,8 +1,8 @@
 # Learning to Fly: Neuroevolution of Flappy Bird Agents with a Genetic Algorithm
 
-![The best bird at generation 1, 12 and 50](figures/learning.gif)
+![All 50 birds of generations 1, 10, 20, 30, 40 and 50](figures/evolution.gif)
 
-*Generation 1 crashes right away; by generation 50 it flies through pipes it has never seen.*
+*All 50 birds of generations 1, 10, 20, 30, 40 and 50 fly the same unseen game, then the best bird of generation 50 flies on alone. Generation 1 crashes almost straight away; later generations get through the pipes.*
 
 COSC 3P71 final poster project.
 
@@ -32,6 +32,7 @@ Everything is written from scratch in Python + NumPy.
 |---|---|---|
 | `python src/experiments.py` | Runs all experiments (252 GA runs). Safe to stop and restart. | ~1.5 hrs on 2 cores; faster with `--workers 4` |
 | `python src/make_figures.py` | Graphs + tables + `findings.json` in `figures/` | ~10 s |
+| `python src/make_evolution_video.py` | `figures/evolution.gif` + `.mp4`: all 50 birds of generations 1, 10, ..., 50, then the best bird | ~20 s |
 | `python src/make_gif.py` | `figures/learning.gif` (generation 1 vs 12 vs 50) + still images for the poster | ~30 s |
 | `python src/make_latex_poster.py` | **Main poster:** `poster/poster_latex.pdf` (36 x 24 in, LaTeX, same style as the course example). Needs pdflatex (MiKTeX/TeX Live), or upload `poster/latex/` to Overleaf. | ~20 s |
 | `python src/make_poster.py` | Simpler backup poster `poster/poster.pdf` (no LaTeX needed) | ~5 s |
