@@ -1,5 +1,9 @@
 # Learning to Fly: Neuroevolution of Flappy Bird Agents with a Genetic Algorithm
 
+![The best bird at generation 1, 12 and 50](figures/learning.gif)
+
+*Generation 1 crashes right away; by generation 50 it flies through pipes it has never seen.*
+
 COSC 3P71 final poster project.
 
 A **genetic algorithm (GA)** evolves the weights of a small **neural network** that plays Flappy Bird. No backpropagation and no training data are used. As the TA requested, we run a **hyperparameter study** and an **ablation study** to find the best GA settings, and compare the GA against a **random search** baseline.

@@ -22,15 +22,30 @@ from experiments import (ABLATION, DEFAULT, FINAL_SEEDS, SEEDS, VAL_SEEDS, combo
 from ga import GAConfig
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "poster" / "latex"
+OUT = ROOT / "poster" / "latex"  # set per theme in main()
 
 # ---------------------------------------------------------------- fill these in
-AUTHORS = ["Moiz Khan", "Haider Bdaiwi", "Omar Bdaiwi"]
+AUTHORS = [("Moiz Khan", "7566870"), ("Haider Bdaiwi", "7494578"), ("Omar Bdaiwi", "7493919")]
+CONTACT = -1     # index of the contact author to mark with *, or -1 for none
 EMAIL = "mk22xg@brocku.ca"
-WEBSITE = "github.com/Moiz-code1/neuroevolution-flappy-bird"
-VIDEO_URL = "https://github.com/Moiz-code1/neuroevolution-flappy-bird/blob/main/figures/learning.gif"   # link to learning.gif / video  -> QR code (leave "" for a blank box)
-CODE_URL = "https://github.com/Moiz-code1/neuroevolution-flappy-bird"    # link to the GitHub repo       -> QR code
+REPO_URL = "https://github.com/Moiz-code1/neuroevolution-flappy-bird"   # QR code + link ("" = blank box)
+THEME = "dark"   # "dark" or "light"
 # -----------------------------------------------------------------------------
+
+THEMES = {
+    "light": dict(bg="CC0000", panelbg="FFFFFF", fg="1B1B1B", muted="808080", navy="1F3864", brand="CC0000",
+                  accent="D7261E", gold="E8A317", calloutY="FFF4D1", calloutG="E4F2E7", rowblue="E3ECFA",
+                  rowpurple="F1E8F8", gfill="E6F4E8", gline="2E7D32", rfill="FCE8E8", rline="C62828",
+                  yfill="FFF3D6", yline="D39E00", cfill="E8F0FB", cline="C0504D"),
+    "dark": dict(bg="0B1220", panelbg="15213A", fg="E8EEF6", muted="94A3B8", navy="8EC5FF", brand="FF5A5F",
+                 accent="FF6B6B", gold="F5B841", calloutY="3B2F10", calloutG="0F3B2C", rowblue="1F3A63",
+                 rowpurple="2E2650", gfill="0F3B2C", gline="4ADE80", rfill="3D171B", rline="FF6B6B",
+                 yfill="3B2F10", yline="F5B841", cfill="1A3354", cline="8EC5FF"),
+}
+
+
+def colors_block(theme):
+    return "\n".join(rf"\definecolor{{{k}}}{{HTML}}{{{v}}}" for k, v in THEMES[theme].items())
 
 
 def make_figures():
@@ -39,6 +54,14 @@ def make_figures():
         "font.family": "serif", "font.serif": ["STIXGeneral", "DejaVu Serif"],
         "mathtext.fontset": "stix", "pdf.fonttype": 42,
     })
+    if THEME == "dark":
+        fg = "#" + THEMES["dark"]["fg"]
+        matplotlib.rcParams.update({
+            "text.color": fg, "axes.labelcolor": fg, "xtick.color": fg, "ytick.color": fg,
+            "axes.edgecolor": "#94A3B8", "figure.facecolor": "none", "axes.facecolor": "none",
+            "savefig.transparent": True, "grid.color": "#94A3B8",
+        })
+        mf.ECOLOR = "#CBD5E1"
     mf.OUT, mf.EXT = OUT, "pdf"
     OUT.mkdir(parents=True, exist_ok=True)
     import pandas as pd
@@ -54,7 +77,7 @@ def make_figures():
         "One-at-a-time tuned": load(tuned, FINAL_SEEDS),
         "Random search": load(replace(DEFAULT, random_search=True), FINAL_SEEDS),
     }
-    mf.FINAL_COLORS = [mf.C[0], mf.C[1], "black"]
+    mf.FINAL_COLORS = [mf.C[0], mf.C[1], "#CBD5E1" if THEME == "dark" else "black"]
     mf.fig_learning(final)
     shutil.copy(ROOT / "figures" / "fig_filmstrip.png", OUT / "fig_filmstrip.png")
     return tuned, final
@@ -100,9 +123,8 @@ def results_table(final):
                     "rowblue" if n == "Full GA" else None, n == "Full GA"))
     sw = []
     for label, kw in [("Population 10 ($G{=}250$)", {"pop_size": 10}), ("Population 100 ($G{=}25$)", {"pop_size": 100}),
-                      ("Mutation rate $p{=}0.01$", {"mutation_rate": 0.01}), ("Mutation rate $p{=}0.5$", {"mutation_rate": 0.5}),
-                      ("Hidden 0 (perceptron)", {"hidden": 0}), ("Hidden 12", {"hidden": 12}),
-                      ("Roulette selection", {"selection": "roulette"}), ("Truncation selection", {"selection": "truncation"})]:
+                      ("Mutation rate $p{=}0.5$", {"mutation_rate": 0.5}),
+                      ("Hidden 0 (perceptron)", {"hidden": 0}), ("Truncation selection", {"selection": "truncation"})]:
         sw.append((label, stats(load(replace(DEFAULT, **kw), SEEDS)), "rowpurple", False))
     sw.insert(0, ("Default GA (ours)", stats(load(DEFAULT, SEEDS)), "rowblue", True))
     return "\n".join([section("Held-out confirmation (10 seeds)", conf),
@@ -113,11 +135,31 @@ def results_table(final):
 def qr_or_box(url):
     if url:
         return rf"\qrcode[height=1.5in]{{{url}}}"
-    return (r"\tikz\draw[dashed,line width=2pt,gray] (0,0) rectangle (1.5in,1.5in) "
+    return (r"\tikz\draw[dashed,line width=2pt,gray] (0,0) rectangle (1.55in,1.55in) "
             r"node[midway,align=center,font=\sffamily\large,text=gray]{QR\\code};")
 
 
+def author_block():
+    names = " & ".join(
+        r"{\sffamily\fontsize{32}{38}\selectfont " + n + (r"$^{*}$" if i == CONTACT else "") + "}"
+        for i, (n, _) in enumerate(AUTHORS))
+    nums = " & ".join(r"{\sffamily\fontsize{20}{24}\selectfont\textcolor{gray}{" + (sn or "") + "}}"
+                      for _, sn in AUTHORS)
+    return names + r" \\[2pt] " + nums
+
+
+def contact_line():
+    star = r"$^{*}$\," if CONTACT >= 0 else ""
+    return (star + r"\ding{41}\; " + EMAIL) if EMAIL else ""
+
+
 def main():
+    import argparse
+    global THEME, OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--theme", choices=list(THEMES), default=THEME)
+    THEME = ap.parse_args().theme
+    OUT = ROOT / "poster" / ("latex" if THEME == "light" else f"latex_{THEME}")
     tuned, final = make_figures()
     f = json.loads((ROOT / "figures" / "findings.json").read_text())
     d, r = f["final"]["Default GA"], f["final"]["Random search"]
@@ -131,11 +173,13 @@ def main():
 
     tex = (Path(__file__).parent / "poster_template.tex").read_text()
     subs = {
-        "AUTHORS": r"$^{1,*}$, ".join(AUTHORS[:1]) + r"$^{1,*}$, " + r"$^{1}$, ".join(AUTHORS[1:]) + r"$^{1}$",
-        "EMAIL": EMAIL, "WEBSITE": WEBSITE,
+        "COLORS": colors_block(THEME),
+        "AUTHORBLOCK": author_block(),
+        "CONTACT": contact_line(),
         "NRUNS": str(f["n_runs"]),
         "TABLE": results_table(final),
-        "QRVIDEO": qr_or_box(VIDEO_URL), "QRCODE": qr_or_box(CODE_URL),
+        "QRCODE": qr_or_box(REPO_URL),
+        "RESH": "10.0in", "FINDH": "5.98in", "REFH": "2.86in",
         "DEF": f"{d['test_mean']:.1f}", "RAND": f"{r['test_mean']:.1f}",
         "PRAND": f"{f['p_default_vs_random']:.4f}",
         "FULL": f"{full:.0f}", "NOMUT": f"{abl['No mutation']['test_mean']:.0f}",
@@ -162,8 +206,9 @@ def main():
     if res.returncode != 0:
         print(res.stdout[-3000:])
         raise SystemExit("LaTeX failed")
-    shutil.copy(OUT / "poster_latex.pdf", ROOT / "poster" / "poster_latex.pdf")
-    print(f"Poster saved to {ROOT / 'poster' / 'poster_latex.pdf'}")
+    name = "poster_latex.pdf" if THEME == "light" else f"poster_{THEME}.pdf"
+    shutil.copy(OUT / "poster_latex.pdf", ROOT / "poster" / name)
+    print(f"Poster saved to {ROOT / 'poster' / name}")
 
 
 if __name__ == "__main__":

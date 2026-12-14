@@ -23,6 +23,7 @@ from ga import GAConfig
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "figures"
 EXT = "png"  # make_latex_poster.py switches this to "pdf"
+ECOLOR = "black"  # error-bar colour (light grey on the dark poster)
 C = ["#2a6fdb", "#e0861a", "#2f9e72", "#8e5bd1", "#d64550", "#1aa6b7"]
 plt.rcParams.update({
     "font.size": 13, "axes.titlesize": 14, "axes.labelsize": 13,
@@ -86,7 +87,8 @@ def fig_sweeps(table, figsize=(17, 8.2)):
     for ax, p in zip(axes.flat, params):
         t = table[table.param == p]
         cols = [C[2] if b else "#9db7e0" for b in t.is_best]
-        ax.bar(range(len(t)), t.test_mean, yerr=t.test_std, color=cols, capsize=4, error_kw={"lw": 1})
+        ax.bar(range(len(t)), t.test_mean, yerr=t.test_std, color=cols, capsize=4,
+               error_kw={"lw": 1, "ecolor": ECOLOR})
         ax.set_xticks(range(len(t)), [label(p, v) for v in t.value], rotation=25 if p in ("pop_size", "hidden") else 0,
                       fontsize=15, ha="right" if p in ("pop_size", "hidden") else "center")
         ax.tick_params(axis="y", labelsize=14)

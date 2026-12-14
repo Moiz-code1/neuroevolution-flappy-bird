@@ -52,44 +52,45 @@
 \body
 %% ======================================================================= HEADER
 \begin{tcolorbox}[enhanced, colback=white, frame hidden, boxrule=0pt, arc=0.32in, width=\linewidth,
-  height=2.8in, valign=center, left=0.5in, right=0.5in, before skip=0pt, after skip=0pt]
-\begin{minipage}[c]{5.3in}
-  \begin{tikzpicture}[scale=1]
-    % simple flappy bird emblem
-    \fill[gold] (0,0) ellipse (0.95in and 0.8in);
-    \fill[white] (0.42in,0.28in) circle (0.27in);
-    \fill[black] (0.52in,0.28in) circle (0.1in);
-    \fill[accent] (0.6in,-0.12in) -- (1.35in,-0.05in) -- (0.62in,-0.38in) -- cycle;
-    \fill[white,draw=gold!70!black,line width=2pt] (-0.75in,-0.05in) ellipse (0.45in and 0.28in);
-    \node[anchor=west, align=left, font=\sffamily\bfseries\fontsize{58}{58}\selectfont] at (1.45in,0)
-      {\textcolor{accent}{NE/GA}\\[10pt]\textcolor{gold}{2026}};
-  \end{tikzpicture}
+  height=2.8in, valign=center, left=0.55in, right=0.55in, before skip=0pt, after skip=0pt]
+\begin{minipage}[c]{5.6in}\raggedright
+  {\sffamily\bfseries\fontsize{44}{50}\selectfont\textcolor{bg}{Brock University}\par}
+  \vspace{10pt}
+  {\sffamily\fontsize{25}{30}\selectfont\textcolor{navy}{Department of Computer Science}\par}
+  \vspace{6pt}
+  {\sffamily\fontsize{22}{26}\selectfont\textcolor{gray}{St.~Catharines, ON, Canada}\par}
 \end{minipage}\hfill
-\begin{minipage}[c]{22.6in}\centering
-  \resizebox{\linewidth}{!}{\sffamily\bfseries\fontsize{72}{80}\selectfont Learning to Fly: Neuroevolution of Flappy Bird Agents}\par
-  \vspace{14pt}
-  {\sffamily\fontsize{31}{38}\selectfont Moiz Khan$^{1,*}$, Haider Bdaiwi$^{1}$, Omar Bdaiwi$^{1}$\par}
-  \vspace{6pt}
-  {\sffamily\fontsize{27}{32}\selectfont $^{1}$Department of Computer Science, Brock University, St.~Catharines, ON, Canada\par}
-  \vspace{8pt}
-  {\fontsize{25}{30}\selectfont $^{*}$\,\ding{41}\; \texttt{mk22xg@brocku.ca} \qquad \texttt{github.com/Moiz-code1/neuroevolution-flappy-bird}\par}
+\begin{minipage}[c]{20.9in}\centering
+  \resizebox{\linewidth}{!}{\sffamily\bfseries\fontsize{60}{66}\selectfont Learning to Fly: Neuroevolution of Flappy Bird Agents}\par
+  \vspace{24pt}
+  {\setlength{\tabcolsep}{0.55in}\begin{tabular}{ccc}
+  {\sffamily\fontsize{32}{38}\selectfont Moiz Khan} & {\sffamily\fontsize{32}{38}\selectfont Haider Bdaiwi} & {\sffamily\fontsize{32}{38}\selectfont Omar Bdaiwi} \\[2pt] {\sffamily\fontsize{20}{24}\selectfont\textcolor{gray}{7566870}} & {\sffamily\fontsize{20}{24}\selectfont\textcolor{gray}{7494578}} & {\sffamily\fontsize{20}{24}\selectfont\textcolor{gray}{7493919}}
+  \end{tabular}\par}
+  \vspace{16pt}
+  {\sffamily\fontsize{22}{26}\selectfont\textcolor{navy}{\ding{41}\; mk22xg@brocku.ca}\par}
 \end{minipage}\hfill
-\begin{minipage}[c]{5.3in}\raggedleft
-  {\sffamily\bfseries\fontsize{46}{52}\selectfont\textcolor{navy}{COSC 3P71}\par}
+\begin{minipage}[c]{6.5in}\raggedleft
+  \begin{minipage}[c]{4.65in}\raggedleft
+  {\sffamily\bfseries\fontsize{44}{50}\selectfont\textcolor{navy}{COSC 3P71}\par}
+  \vspace{10pt}
+  {\sffamily\fontsize{21}{25}\selectfont Introduction to Artificial Intelligence\par}
   \vspace{6pt}
-  {\sffamily\bfseries\fontsize{30}{36}\selectfont\textcolor{navy}{Poster Session}\par}
-  \vspace{6pt}
-  {\ttfamily\fontsize{20}{24}\selectfont December 2026, St.~Catharines, ON\par}
+  {\sffamily\fontsize{20}{24}\selectfont\textcolor{gray}{Poster Session \textbullet{} December 2026}\par}
+  \end{minipage}\hspace{0.25in}%
+  \begin{minipage}[c]{1.6in}\centering
+  \qrcode[height=1.5in]{https://github.com/Moiz-code1/neuroevolution-flappy-bird}\\[4pt]
+  {\sffamily\fontsize{15}{17}\selectfont Code \& demo}
+  \end{minipage}
 \end{minipage}
 \end{tcolorbox}
 
 \vspace{\colgap}
 %% ======================================================================= LEFT
 \begin{minipage}[t]{\colw}\vspace{0pt}
-\begin{panel}{4.95in}
+\begin{panel}{4.6in}
 \phead{Problem}
-\textbf{Neuroevolution} trains a neural network by \emph{evolving} its weights with a
-genetic algorithm (GA) instead of backpropagation, using only a scalar fitness score.
+\textbf{Neuroevolution} [2] trains a neural network by \emph{evolving} its weights with a
+genetic algorithm (GA) [1] instead of backpropagation, using only a scalar fitness score.
 \begin{itemize}
   \item Agent: policy $f_{\theta}$ with genome $\theta\in\mathbb{R}^{37}$ (a 4--6--1 network).
   \item \textbf{Goal:} find $\theta$ that flies furthest on games it has \emph{never seen}.
@@ -118,16 +119,17 @@ one-at-a-time sweeps and an ablation (2), a $p\times\sigma$ grid (3) and an equa
 \end{panel}
 
 \vspace{\colgap}
-\begin{panel}{7.34in}
+\begin{panel}{7.69in}
 \phead{Formulation}
-\vspace{-6pt}
+\vspace{-22pt}
+{\fontsize{26}{36}\selectfont
 \begin{align*}
   F(\theta) &= \tfrac{1}{K}\textstyle\sum_{k=1}^{K} d(\theta; s_k), \qquad
   \theta^{*} = \arg\max_{\theta}\; \mathbb{E}_{s}\big[d(\theta;s)\big],\\
   \theta_c &= \mathbf{m}\odot\theta_a + (\mathbf{1}-\mathbf{m})\odot\theta_b, \qquad m_i\sim\mathrm{Bern}(0.5),\\
   \theta' &= \theta + \mathbf{b}\odot\bm{\epsilon}, \qquad b_i\sim\mathrm{Bern}(p),\;\; \epsilon_i\sim\mathcal{N}(0,\sigma^2).
-\end{align*}
-\vspace{-4pt}
+\end{align*}}
+\vspace{2pt}
 \begin{minipage}[c]{0.53\linewidth}
 \begin{itemize}
   \item $d(\theta;s)$: distance flown (in pipes) on game $s$; $K{=}3$ new games per generation.
@@ -144,20 +146,20 @@ one-at-a-time sweeps and an ablation (2), a $p\times\sigma$ grid (3) and an equa
 \begin{minipage}[t]{\colw}\vspace{0pt}
 \begin{panel}{8.7in}
 \phead{\textcolor{accent}{N}euro\textcolor{accent}{E}volution via \textcolor{accent}{GA} (\textcolor{accent}{NE-GA})}
-Every generation, all $N{=}50$ birds play the \emph{same} $K{=}3$ random games; the fittest
-reproduce. Built from scratch in Python + NumPy (vectorized simulator).
-\vspace{14pt}
+All $N{=}50$ birds play the \emph{same} $K{=}3$ random games each generation; the fittest
+reproduce via selection, crossover and mutation [1,4]. Built from scratch in Python.
+\vspace{4pt}
 
 {\centering
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[font=\fontsize{17}{20}\selectfont, >={Stealth[length=10pt]}, line width=2pt,
-  circ/.style={circle, draw=cline, dashed, fill=cfill, align=center, minimum size=1.75in, inner sep=2pt},
-  box/.style={rectangle, rounded corners=6pt, align=center, text width=1.95in, minimum height=1.25in, line width=2.5pt}]
-  \node[circ] (pop) {Random\\population\\$\{\theta_i\}_{i=1}^{N}$};
+\begin{tikzpicture}[font=\fontsize{22}{26}\selectfont, >={Stealth[length=12pt]}, line width=2.5pt,
+  circ/.style={circle, draw=cline, dashed, fill=cfill, align=center, minimum size=1.85in, inner sep=2pt},
+  box/.style={rectangle, rounded corners=8pt, align=center, text width=2.15in, minimum height=1.5in, line width=3pt}]
+  \node[circ] (pop) {Random\\population};
   \node[box, draw=gline, fill=gfill, right=0.55in of pop] (ev) {\textbf{Evaluate}\\play $K{=}3$ games\\$F(\theta_i)$};
-  \node[box, draw=rline, fill=rfill, right=0.55in of ev] (sel) {\textbf{Select}\\tournament $k{=}3$\\+ keep 2 elites};
+  \node[box, draw=rline, fill=rfill, right=0.55in of ev] (sel) {\textbf{Select}\\tournament\\+ 2 elites};
   \node[box, draw=yline, fill=yfill, right=0.55in of sel] (var) {\textbf{Vary}\\crossover (0.7)\\mutate $(p,\sigma)$};
-  \node[circ, right=0.55in of var] (out) {Evolved\\bird\\$f_{\theta^{*}}$};
+  \node[circ, right=0.55in of var] (out) {Evolved\\bird $f_{\theta^{*}}$};
   \draw[->] (pop) -- (ev);
   \draw[->, gline] (ev) -- (sel);
   \draw[->, rline] (sel) -- (var);
@@ -165,7 +167,7 @@ reproduce. Built from scratch in Python + NumPy (vectorized simulator).
   \draw[->, dashed, rline] (var.south) to[out=-110, in=-70] node[below, text=rline]{repeat for $G=B/N$ generations} (ev.south);
   \node[above=0.25in of sel, text=rline, align=center] {fixed budget $B=N\times G=2{,}500$ evaluations};
 \end{tikzpicture}}\par}
-\vspace{18pt}
+\vspace{10pt}
 
 \begin{minipage}[t]{0.488\linewidth}
 \begin{defbox}{rowblue}{Hyperparameter Study (HP)}
@@ -203,10 +205,10 @@ reproduce. Built from scratch in Python + NumPy (vectorized simulator).
 \end{minipage}\hfill
 %% ======================================================================= RIGHT
 \begin{minipage}[t]{\colw}\vspace{0pt}
-\begin{panel}{11.2in}
+\begin{panel}{10.0in}
 \phead{Experimental Results}
 \textbf{Table 1:} Test score = pipes passed on 20 unseen games (max 100); Perfect = \% of
-games reaching 100; Evals = birds evaluated until training fitness first hit the cap. 252 GA runs in total.
+games reaching 100; Evals = birds evaluated until training fitness first hit the cap. 252 GA runs in total; significance by Mann--Whitney U test [3].
 \vspace{10pt}
 
 {\renewcommand{\arraystretch}{1.0}\fontsize{22.5}{27}\selectfont
@@ -234,48 +236,45 @@ Random search & 1.2 & 0.6 & 0 & 2500 \\
 \rowcolor{rowblue}\textbf{Default GA (ours)} & 52.8 & 12.3 & 23 & 1540 \\
 \rowcolor{rowpurple}Population 10 ($G{=}250$) & 54.2 & 11.7 & 26 & \textbf{492} \\
 \rowcolor{rowpurple}Population 100 ($G{=}25$) & 34.0 & 17.1 & 9 & 2440 \\
-\rowcolor{rowpurple}Mutation rate $p{=}0.01$ & 42.8 & 18.9 & 20 & 1410 \\
 \rowcolor{rowpurple}Mutation rate $p{=}0.5$ & 43.4 & 4.6 & 11 & 1250 \\
 \rowcolor{rowpurple}Hidden 0 (perceptron) & 52.3 & 3.3 & 22 & 1020 \\
-\rowcolor{rowpurple}Hidden 12 & 42.4 & 14.2 & 11 & 1420 \\
-\rowcolor{rowpurple}Roulette selection & 54.9 & 7.8 & 25 & 1230 \\
 \rowcolor{rowpurple}Truncation selection & \textbf{55.4} & 5.4 & \textbf{32} & 800 \\
 \bottomrule
 \end{tabular}\par}
 \end{panel}
 
 \vspace{\colgap}
-\begin{panel}{5.6in}
+\begin{panel}{5.98in}
 \phead{Findings}
-\begin{itemize}[itemsep=3pt]\fontsize{22.5}{27.5}\selectfont
-  \item \textbf{The GA learns:} evolved birds pass 47.5 pipes on unseen games vs.\ 3.6 for
-        random search at the same budget ($p=0.0001$).
+\vspace{-6pt}
+\begin{callout}{calloutY}
+\textbf{Main result: evolved birds pass 47.5 pipes on unseen games vs.\ 3.6 for random search} (same budget, $p=0.0001$).
+\end{callout}
+\vspace{4pt}
+\begin{itemize}[itemsep=2pt]\fontsize{21.5}{26}\selectfont
   \item \textbf{Mutation + selection drive learning:} removing them drops the score from 53 to
         15 and 12; crossover (56) and elitism (48) matter far less.
   \item \textbf{Generations beat population size:} at a fixed budget, $N{=}100$ ($G{=}25$) scores only 34.
   \item \textbf{A tiny network suffices:} a perceptron (no hidden layer) scores 52.
   \item \textbf{Robust default:} single-setting ``winners'' did not replicate (mutation 0.2:
         55 $\to$ 44 on new seeds); combining them scored 42.9 vs.\ 47.5 ($p=0.68$).
-        Validation winner: \emph{Default}.
-  \item \textbf{Future work:} evolve the topology (NEAT), harder games, compare with RL.
+  \item \textbf{Limitations:} 20 test games per agent, scores capped (50 pipes in training, 100 in testing),
+        large seed-to-seed variance. \textbf{Next:} evolve the network structure too.
 \end{itemize}
 \end{panel}
 
 \vspace{\colgap}
-\begin{tcolorbox}[enhanced, colback=white, frame hidden, boxrule=0pt, arc=0.32in, width=\linewidth,
-  height=2.04in, valign=center, left=0.3in, right=0.3in, top=0.1in, bottom=0.1in, before skip=0pt]
-\begin{minipage}[c]{0.42\linewidth}\centering
-  \includegraphics[height=1.45in]{fig_filmstrip.png}\\[2pt]
-  {\sffamily\fontsize{16}{18}\selectfont Generation 1 \quad$\rightarrow$\quad 12 \quad$\rightarrow$\quad 50}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.15\linewidth}\centering \qrcode[height=1.5in]{https://github.com/Moiz-code1/neuroevolution-flappy-bird/blob/main/figures/learning.gif}\end{minipage}%
-\begin{minipage}[c]{0.135\linewidth}\centering
-  {\sffamily\bfseries\fontsize{25}{29}\selectfont Scan\\for\\Video}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.15\linewidth}\centering \qrcode[height=1.5in]{https://github.com/Moiz-code1/neuroevolution-flappy-bird}\end{minipage}%
-\begin{minipage}[c]{0.135\linewidth}\centering
-  {\sffamily\bfseries\fontsize{25}{29}\selectfont Scan\\for\\Code}
-\end{minipage}
-\end{tcolorbox}
+\begin{panel}{2.86in}
+{\centering\sffamily\bfseries\fontsize{34}{40}\selectfont References\par}\vspace{8pt}
+{\fontsize{16.5}{19.5}\selectfont
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2.1em, itemsep=3pt]
+  \item D.~Whitley. A genetic algorithm tutorial. \emph{Statistics and Computing}, 4:65--85, 1994.
+  \item F.~P. Such, V.~Madhavan, E.~Conti, J.~Lehman, K.~O. Stanley, J.~Clune. Deep neuroevolution: genetic algorithms are a
+        competitive alternative for training deep neural networks for reinforcement learning. arXiv:1712.06567, 2017.
+  \item H.~B. Mann, D.~R. Whitney. On a test of whether one of two random variables is stochastically larger than the other.
+        \emph{Annals of Mathematical Statistics}, 18(1):50--60, 1947.
+  \item B.~Ombuki-Berman, D.~Bockus. COSC 3P71 slides: \emph{Genetic Algorithms}; \emph{Neural Networks}. Brock Univ., 2026.
+\end{enumerate}\par}
+\end{panel}
 \end{minipage}
 \end{document}
