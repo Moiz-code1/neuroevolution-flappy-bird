@@ -1,0 +1,10 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": ["${workspaceFolder}/src"],
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  "editor.formatOnSave": false,
+  "editor.rulers": [110],
+  "files.exclude": { "**/__pycache__": true },
+  "files.watcherExclude": { "**/results/runs/**": true }
+}

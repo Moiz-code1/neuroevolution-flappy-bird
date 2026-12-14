@@ -1,0 +1,4 @@
+name,test_mean,test_std,solve_evals,runs,perfect_games_pct
+Default GA,47.525,13.946581122267922,1385.0,10,21.5
+One-at-a-time tuned,42.905,22.318114279660815,1472.0,10,17.5
+Random search,3.6100000000000003,4.278831616224223,2500.0,10,0.0

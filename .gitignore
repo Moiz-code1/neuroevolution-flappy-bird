@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.vscode/*.log
+
+results/runs_old/
+results/*_old.json
+poster/overleaf_upload.zip
+poster/zitRiCAJ

@@ -1,0 +1,155 @@
+{
+  "n_runs": 252,
+  "tuned_changes": {
+    "pop_size": 10,
+    "selection": "truncation",
+    "tournament_k": 10,
+    "mutation_rate": 0.2,
+    "mutation_sigma": 0.25,
+    "elites": 5,
+    "hidden": 2
+  },
+  "tuned": {
+    "pop_size": 10,
+    "budget": 2500,
+    "selection": "truncation",
+    "tournament_k": 10,
+    "truncation_frac": 0.2,
+    "crossover": "uniform",
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.2,
+    "mutation_sigma": 0.25,
+    "elites": 5,
+    "hidden": 2,
+    "init_sigma": 1.0,
+    "episodes": 3,
+    "max_pipes": 50,
+    "random_search": false
+  },
+  "best_name": "Default",
+  "best_is_default": true,
+  "best": {
+    "pop_size": 50,
+    "budget": 2500,
+    "selection": "tournament",
+    "tournament_k": 3,
+    "truncation_frac": 0.2,
+    "crossover": "uniform",
+    "crossover_rate": 0.7,
+    "mutation_rate": 0.1,
+    "mutation_sigma": 0.5,
+    "elites": 2,
+    "hidden": 6,
+    "init_sigma": 1.0,
+    "episodes": 3,
+    "max_pipes": 50,
+    "random_search": false
+  },
+  "best_changes": {},
+  "val_scores": {
+    "Default": 57.21,
+    "One-at-a-time tuned": 56.64,
+    "Mutation 0.2": 43.900000000000006,
+    "Mutation 0.2 + truncation": 50.49999999999999,
+    "Mutation 0.2 + truncation + pop 25": 55.589999999999996,
+    "Mutation 0.2 + no crossover": 48.28,
+    "Truncation + pop 25 + hidden 2": 50.57
+  },
+  "p_best_vs_default": 1.0,
+  "final": {
+    "Default GA": {
+      "test_mean": 47.525,
+      "test_std": 13.946581122267922,
+      "solve_evals": 1385.0,
+      "runs": 10,
+      "perfect_games_pct": 21.5
+    },
+    "One-at-a-time tuned": {
+      "test_mean": 42.905,
+      "test_std": 22.318114279660815,
+      "solve_evals": 1472.0,
+      "runs": 10,
+      "perfect_games_pct": 17.5
+    },
+    "Random search": {
+      "test_mean": 3.6100000000000003,
+      "test_std": 4.278831616224223,
+      "solve_evals": 2500.0,
+      "runs": 10,
+      "perfect_games_pct": 0.0
+    }
+  },
+  "p_tuned_vs_default": 0.6775849579524755,
+  "p_default_vs_random": 9.082557304573249e-05,
+  "grid_best": {
+    "rate": 0.02,
+    "sigma": 1.0,
+    "score": 62.79999999999999
+  },
+  "ablation": {
+    "Full GA": {
+      "test_mean": 52.8,
+      "test_std": 12.27436352728727,
+      "solve_evals": 1540.0
+    },
+    "No crossover": {
+      "test_mean": 55.88000000000001,
+      "test_std": 4.872432657307845,
+      "solve_evals": 1140.0
+    },
+    "No mutation": {
+      "test_mean": 15.36,
+      "test_std": 24.22191982481983,
+      "solve_evals": 2170.0
+    },
+    "No elitism": {
+      "test_mean": 47.58,
+      "test_std": 10.328436474123274,
+      "solve_evals": 1960.0
+    },
+    "No selection": {
+      "test_mean": 12.129999999999999,
+      "test_std": 11.566702209359416,
+      "solve_evals": 2500.0
+    },
+    "Random search": {
+      "test_mean": 1.25,
+      "test_std": 0.5787918451395112,
+      "solve_evals": 2500.0
+    }
+  },
+  "sweep_best": {
+    "mutation_rate": {
+      "value": 0.2,
+      "test_mean": 55.42
+    },
+    "mutation_sigma": {
+      "value": 0.25,
+      "test_mean": 52.02
+    },
+    "pop_size": {
+      "value": 10,
+      "test_mean": 54.160000000000004
+    },
+    "selection": {
+      "value": "truncation",
+      "test_mean": 55.39
+    },
+    "tournament_k": {
+      "value": 10,
+      "test_mean": 62.3
+    },
+    "crossover": {
+      "value": "uniform",
+      "test_mean": 52.8
+    },
+    "elites": {
+      "value": 5,
+      "test_mean": 53.029999999999994
+    },
+    "hidden": {
+      "value": 2,
+      "test_mean": 54.1
+    }
+  }
+}

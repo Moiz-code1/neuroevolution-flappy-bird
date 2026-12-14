@@ -1,0 +1,26 @@
+Phase 1: 187 runs, 187 to do
+  10/187
+  20/187
+  30/187
+  40/187
+  50/187
+  60/187
+  70/187
+  80/187
+  90/187
+  100/187
+  110/187
+  120/187
+  130/187
+  140/187
+  150/187
+  160/187
+  170/187
+  180/187
+  187/187
+Tuned settings: {'mutation_rate': 0.2, 'mutation_sigma': 0.25, 'pop_size': 10, 'selection': 'truncation', 'tournament_k': 10, 'crossover': 'uniform', 'elites': 5, 'hidden': 2}
+Phase 2: 30 runs, 30 to do
+  10/30
+  20/30
+  30/30
+All experiments done.

@@ -1,0 +1,68 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Check setup",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/check_setup.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "2. Run experiments (resumes)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/experiments.py",
+      "args": [
+        "--workers",
+        "2"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "3. Make figures",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/make_figures.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "4. Make GIF",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/make_gif.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "5. Make poster",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/make_poster.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "6. Watch best bird (demo)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/watch.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
