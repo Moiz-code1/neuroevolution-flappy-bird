@@ -1,0 +1,246 @@
+% Learning to Fly -- COSC 3P71 poster (48 x 36 in). Compile with pdfLaTeX (Overleaf works).
+\RequirePackage{fix-cm}
+\documentclass{article}
+\usepackage[paperwidth=48in,paperheight=36in,margin=0in]{geometry}
+\usepackage[scaled=1]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[helvet]{sfmath}   % maths in the same sans-serif font as the text
+\usepackage[table]{xcolor}
+\usepackage{tikz,pgfplots,array,booktabs,enumitem,qrcode}
+\usepackage{pifont}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\weblink}[2]{\\{\color{teal}\href{#1}{#2}}}
+\pgfplotsset{compat=1.17}
+% maths at poster sizes (text size, script, scriptscript)
+\DeclareMathSizes{22}{22}{16}{12}\DeclareMathSizes{24}{24}{17}{12}\DeclareMathSizes{26}{26}{18}{13}
+\DeclareMathSizes{27}{27}{19}{14}\DeclareMathSizes{28}{28}{20}{14}\DeclareMathSizes{30}{30}{21}{15}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% ---------------- colours
+\definecolor{navy}{HTML}{14304A}
+\definecolor{teal}{HTML}{0E7C6B}
+\definecolor{teallight}{HTML}{4FD1B5}
+\definecolor{orange}{HTML}{C4512D}
+\definecolor{ink}{HTML}{1E2A36}
+\definecolor{soft}{HTML}{5B6B7A}
+\definecolor{rule}{HTML}{D5DDE3}
+\definecolor{band}{HTML}{E8EEF1}
+\definecolor{rowhi}{HTML}{E3F2EE}
+\definecolor{bird}{HTML}{F2B33D}
+\definecolor{dot}{HTML}{2F5D80}
+
+% ---------------- text styles
+\newcommand{\body}{\fontsize{30}{40}\selectfont\color{ink}}
+\newcommand{\psmall}{\fontsize{24}{31}\selectfont}
+\newcommand{\seclabel}[2]{{\fontsize{22}{26}\selectfont\bfseries\color{teal}#1\quad/\quad #2}\par\vspace{0.28in}}
+\newcommand{\heading}[1]{{\fontsize{54}{62}\selectfont\bfseries\color{navy}#1}\par\vspace{0.4in}}
+\newcommand{\rf}[1]{[#1]}
+
+% place a block of width #3 at (#1 in, #2 in) from the top-left corner
+\newcommand{\place}[4]{\node[anchor=north west, inner sep=0pt]
+  at ($(current page.north west)+(#1in,-#2in)$) {\begin{minipage}[t]{#3in}#4\end{minipage}};}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay]
+% ======================================================== BACKGROUND
+\fill[navy] (current page.north west) rectangle ($(current page.north east)+(0,-6.3in)$);
+\fill[band] ($(current page.south west)+(0,4.3in)$) rectangle (current page.south east);
+\foreach \x in {16.13, 31.72} {
+  \draw[rule, line width=2pt] ($(current page.north west)+(\x in,-7.0in)$) -- ($(current page.north west)+(\x in,-31.0in)$);
+}
+\foreach \x in {1.33, 16.93, 32.5} {
+  \draw[rule, line width=2pt] ($(current page.north west)+(\x in,-19.55in)$) -- ++(14.2in,0);
+}
+
+% ======================================================== HEADER
+\place{1.33}{0.62}{30}{\fontsize{24}{28}\selectfont\bfseries\color{teallight}
+  BROCK UNIVERSITY\quad/\quad DEPARTMENT OF COMPUTER SCIENCE\quad/\quad COSC 3P71\quad/\quad INTRODUCTION TO ARTIFICIAL INTELLIGENCE}
+\place{1.33}{1.25}{32}{\fontsize{150}{150}\selectfont\bfseries\color{white}Learning to Fly:}
+\place{1.33}{3.35}{32}{\fontsize{66}{72}\selectfont\color{white}Neuroevolution of Flappy Bird Agents with a Genetic Algorithm}
+\place{1.33}{4.85}{32}{\fontsize{32}{38}\selectfont\color{white}%
+  \begin{tabular}{@{}l@{\hspace{0.7in}}l@{\hspace{0.7in}}l@{}}
+  \textbf{Moiz Khan} & \textbf{Haider Bdaiwi} & \textbf{Omar Bdaiwi} \\[-2pt]
+  {\fontsize{22}{26}\selectfont\color{teallight}7566870} & {\fontsize{22}{26}\selectfont\color{teallight}7494578} & {\fontsize{22}{26}\selectfont\color{teallight}7493919}
+  \end{tabular}}
+
+% header illustration: the bird and what it senses
+\begin{scope}[shift={($(current page.north west)+(34.2in,-3.0in)$)}]
+  % pipes
+  \fill[teal] (8.6in,3.0in) rectangle (9.9in,0.95in);
+  \fill[teallight!70!teal] (8.4in,1.25in) rectangle (10.1in,0.75in);
+  \fill[teal] (8.6in,-3.3in) rectangle (9.9in,-1.65in);
+  \fill[teallight!70!teal] (8.4in,-1.65in) rectangle (10.1in,-1.15in);
+  % bird (pixel style)
+  \fill[bird] (0in,0.5in) rectangle (1.6in,-0.6in);
+  \fill[bird] (0.3in,0.75in) rectangle (1.3in,0.5in);
+  \fill[white] (1.0in,0.45in) rectangle (1.45in,0.05in);
+  \fill[ink] (1.22in,0.35in) rectangle (1.4in,0.15in);
+  \fill[orange] (1.6in,-0.05in) rectangle (2.15in,-0.35in);
+  \fill[white] (0.1in,-0.05in) rectangle (0.7in,-0.35in);
+  % gap centre + offset + distance
+  \draw[teallight, dashed, line width=2.5pt] (2.5in,-0.2in) -- (10.6in,-0.2in);
+  \fill[teallight] (9.25in,-0.2in) circle (5pt);
+  \node[white, font=\fontsize{22}{26}\selectfont\bfseries, anchor=south] at (9.25in,-0.15in) {Gap centre};
+  \draw[bird, line width=3pt, {Stealth[length=14pt]}-{Stealth[length=14pt]}] (6.6in,0.15in) -- (6.6in,-0.2in);
+  \draw[white, dashed, line width=2pt] (2.3in,0.15in) -- (6.9in,0.15in);
+  \node[bird, font=\fontsize{24}{28}\selectfont\bfseries, anchor=east] at (6.45in,0.45in) {Gap offset};
+  \draw[teallight, line width=3pt, {Stealth[length=14pt]}-{Stealth[length=14pt]}] (0.8in,-2.2in) -- (8.55in,-2.2in);
+  \draw[white, dashed, line width=2pt] (0.8in,-0.65in) -- (0.8in,-2.4in);
+  \node[white, font=\fontsize{24}{28}\selectfont\bfseries, anchor=north] at (4.7in,-2.3in) {Distance to pipe};
+\end{scope}
+
+% ======================================================== 01 THE AGENT
+\place{1.33}{7.0}{14.2}{\body
+\seclabel{01}{THE AGENT}
+\heading{How the bird decides}
+Every frame, the bird senses four things and decides whether to flap. Neuroevolution uses a
+genetic algorithm (GA) to evolve the weights of its neural network \rf{1,\,2}.\par\vspace{0.35in}
+\begin{tikzpicture}[x=1in,y=1in]
+  \node[anchor=west,font=\fontsize{24}{28}\selectfont\bfseries,soft] at (0,4.25) {4 inputs};
+  \node[anchor=center,font=\fontsize{24}{28}\selectfont\bfseries,soft] at (8.2,4.25) {6 hidden units};
+  \node[anchor=center,font=\fontsize{24}{28}\selectfont\bfseries,soft] at (12.2,4.25) {1 output};
+  \foreach \t [count=\i] in {Bird height, Vertical speed, Distance to pipe, Gap offset} {
+    \coordinate (in\i) at (5.3,{3.6-(\i-1)*0.95});
+    \node[anchor=west,font=\fontsize{28}{32}\selectfont,ink] at (0,{3.6-(\i-1)*0.95}) {\t};
+  }
+  \foreach \j in {1,...,6} \coordinate (h\j) at (8.2,{3.95-(\j-1)*0.74});
+  \coordinate (o) at (11.8,2.18);
+  \foreach \i in {1,...,4} \foreach \j in {1,...,6} \draw[dot!35, line width=1.4pt] (in\i) -- (h\j);
+  \foreach \j in {1,...,6} \draw[teal!70, line width=1.8pt] (h\j) -- (o);
+  \foreach \i in {1,...,4} \fill[dot] (in\i) circle (0.13);
+  \foreach \j in {1,...,6} \fill[teal] (h\j) circle (0.12);
+  \fill[ink] (o) circle (0.2);
+  \node[anchor=west,font=\fontsize{28}{32}\selectfont\bfseries,ink] at (12.1,2.18) {Flap?};
+  \node[font=\fontsize{22}{26}\selectfont\bfseries,soft] at (8.2,-0.05) {tanh};
+  \node[font=\fontsize{22}{26}\selectfont\bfseries,soft] at (12.2,0.35) {sigmoid};
+\end{tikzpicture}\par\vspace{0.35in}
+Each bird has 37 parameters (30 weights and 7 biases). It flaps if its output is above 0.5;
+otherwise it glides.}
+
+% ======================================================== 02 TRAINING
+\place{1.33}{20.05}{14.2}{\body
+\seclabel{02}{TRAINING}
+\heading{How the birds learn}
+\begin{enumerate}[label={\bfseries\color{teal}\arabic*}, leftmargin=1.0in, labelsep=0.45in, itemsep=0.28in, topsep=0pt]
+  \item \textbf{Start with 50 random networks.}\\ All birds play the same 3 random games. Fitness is the mean distance flown, in pipes.
+  \item \textbf{Select parents by tournament \rf{1,\,4}.}\\ Pick the best of three random birds. Copy the top two birds unchanged into the next generation.
+  \item \textbf{Combine and mutate weights.}\\ Use uniform crossover 70\% of the time. Each weight has a 10\% chance of a Gaussian change ($\sigma = 0.5$).
+  \item \textbf{Repeat for 50 generations.}\\ New games every generation: $50 \times 50 = 2{,}500$ bird evaluations per run.
+\end{enumerate}}
+
+% ======================================================== 03 THE STUDY
+\place{16.93}{7.0}{14.2}{\body
+\seclabel{03}{THE STUDY}
+\heading{Which settings matter?}
+Which GA settings work best, and which parts of the GA are really needed? Every setup gets the
+same budget of 2,500 bird evaluations and is repeated on 5 random seeds.\par\vspace{0.45in}
+\begin{tabular}{@{}p{6.9in}p{6.9in}@{}}
+  {\fontsize{110}{110}\selectfont\bfseries\color{teal}8}\hspace{0.25in}\raisebox{0.35in}{\parbox[b]{4.6in}{\fontsize{30}{36}\selectfont\bfseries\color{ink}Settings swept\\[-2pt]{\fontsize{24}{30}\selectfont\mdseries\color{teal}one at a time}}} &
+  {\fontsize{110}{110}\selectfont\bfseries\color{orange}4}\hspace{0.25in}\raisebox{0.35in}{\parbox[b]{4.6in}{\fontsize{30}{36}\selectfont\bfseries\color{ink}GA parts removed\\[-2pt]{\fontsize{24}{30}\selectfont\mdseries\color{orange}one at a time}}}
+\end{tabular}\par\vspace{0.3in}
+{\psmall\color{soft}Swept: mutation rate and size, population, selection, tournament size, crossover, elites, hidden units. Removed: crossover, mutation, elitism, selection.}\par\vspace{0.4in}
+Random search, which tries 2,500 independent networks, is the baseline. We chose settings on
+validation seeds and confirmed them on 10 held-out seeds: 252 GA runs in total.}
+
+% ======================================================== 04 TRAINING RESULTS
+\place{16.93}{20.05}{14.2}{\body
+\seclabel{04}{TRAINING RESULTS}
+\heading{Progress during training}
+{\color{teal}Mean best training distance so far (pipes)}\par\vspace{0.2in}
+\begin{tikzpicture}
+\begin{axis}[width=14.6in, height=6.6in, scale only axis=false,
+  xmin=1, xmax=50, ymin=0, ymax=60, xtick={1,10,20,30,40,50}, ytick={0,20,40,60},
+  axis x line*=bottom, axis y line*=left, axis line style={soft, line width=1.5pt},
+  tick label style={font=\fontsize{24}{28}\selectfont, color=ink}, major tick length=0.12in,
+  xticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}}, yticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}},
+  ymajorgrids, grid style={rule, line width=1pt},
+  xlabel={Generation (50 birds each)}, xlabel style={font=\fontsize{26}{30}\selectfont, color=soft, yshift=-0.15in},
+  every axis plot/.append style={line width=5pt}]
+  \addplot[teal, mark=none] coordinates {(1,2.16) (2,3.0) (3,3.11) (4,3.77) (5,3.9) (6,6.78) (7,7.13) (8,11.36) (9,11.94) (10,14.82) (11,19.39) (12,20.3) (13,21.59) (14,21.69) (15,22.49) (16,22.93) (17,23.1) (18,24.9) (19,26.61) (20,30.3) (21,32.36) (22,34.63) (23,34.64) (24,36.9) (25,37.68) (26,38.87) (27,40.01) (28,40.6) (29,42.27) (30,44.8) (31,45.76) (32,47.77) (33,47.81) (34,48.49) (35,48.49) (36,48.49) (37,48.73) (38,48.73) (39,49.06) (40,49.06) (41,49.06) (42,49.06) (43,49.06) (44,49.36) (45,50.27) (46,51.9) (47,51.9) (48,51.9) (49,51.9) (50,51.9)};
+  \addplot[orange, mark=none] coordinates {(1,2.16) (2,2.51) (3,2.72) (4,2.94) (5,2.97) (6,2.97) (7,2.97) (8,3.02) (9,3.08) (10,3.08) (11,3.28) (12,3.29) (13,3.33) (14,3.33) (15,3.85) (16,3.85) (17,3.85) (18,4.44) (19,4.44) (20,4.53) (21,4.53) (22,4.53) (23,4.53) (24,4.6) (25,4.6) (26,5.28) (27,5.28) (28,5.28) (29,5.28) (30,5.29) (31,5.29) (32,5.35) (33,5.35) (34,5.35) (35,5.35) (36,5.35) (37,5.35) (38,5.38) (39,5.38) (40,5.38) (41,5.38) (42,5.38) (43,5.38) (44,5.38) (45,5.38) (46,5.38) (47,5.38) (48,5.38) (49,6.37) (50,6.5)};
+  \node[anchor=south east, font=\fontsize{28}{32}\selectfont\bfseries, color=teal] at (axis cs:49,52.5) {Full GA};
+  \node[anchor=south east, font=\fontsize{28}{32}\selectfont\bfseries, color=orange] at (axis cs:49,8) {Random search};
+\end{axis}
+\end{tikzpicture}\par\vspace{0.15in}
+By generation 10, the GA's best bird averaged 14.8 pipes, compared with 3.1 for random search.
+By generation 50 it reached the 50-pipe training cap; random search reached 6.5.}
+
+% ======================================================== 05 TEST RESULTS
+\place{32.5}{7.0}{14.2}{\body
+\seclabel{05}{TEST RESULTS}
+\heading{Scores on unseen games}
+We tested each run's best network on 20 new games (max 100 pipes). Each bar is the mean of
+200 test games (10 held-out runs $\times$ 20 games).\par\vspace{0.35in}
+\begin{tikzpicture}[x=1in,y=1in]
+  \def\s{0.17}
+  \foreach \v/\l in {0/0, 20/20, 40/40, 60/60} {
+    \node[font=\fontsize{24}{28}\selectfont, ink] at ({4.0+\v*\s},4.2) {\l};
+  }
+  \draw[rule, line width=1.5pt] (4.0,3.95) -- (4.0,-0.1);
+  \foreach \n/\v/\c/\y in {Full GA/47.5/teal/3.3, Tuned GA/42.9/teal!55/2.1, Random/3.6/orange/0.9} {
+    \node[anchor=west, font=\fontsize{30}{34}\selectfont\bfseries, color=\c] at (0,\y) {\n};
+    \fill[\c] (4.0,{\y-0.33}) rectangle ({4.0+\v*\s},{\y+0.33});
+    \node[anchor=west, font=\fontsize{30}{34}\selectfont\bfseries, ink] at ({4.1+\v*\s},\y) {\v};
+  }
+\end{tikzpicture}\par\vspace{0.45in}
+The GA passed 43.9 more pipes on average and beat random search in all 10 held-out runs
+($p = 0.0001$, Mann--Whitney U \rf{3}). Combining the single best settings did not help:
+42.9 vs.\ 47.5 ($p = 0.68$).}
+
+% ======================================================== LIMITATIONS
+\place{32.5}{16.68}{14.2}{%
+\begin{tikzpicture}
+\node[fill=band, inner xsep=0.3in, inner ysep=0.18in, anchor=north west] (lim) at (0,0) {\begin{minipage}{13.6in}%
+{\fontsize{26}{30}\selectfont\bfseries\color{navy}Limitations \& future work}\par\vspace{0.12in}
+{\psmall\color{ink}\begin{itemize}[leftmargin=0.9em, itemsep=0pt, topsep=0pt, parsep=0pt]
+\item Only 5 seeds per setting, so small differences are mostly noise.
+\item Fixed 4--6--1 network: the GA evolves weights, not structure.
+\item Pipe caps (50 train, 100 test) hide gaps between the best birds.
+\item Next: evolve structure too (NEAT), more seeds, compare with DQN.
+\end{itemize}}\end{minipage}};
+\fill[teal] (lim.north west) rectangle ([xshift=0.12in]lim.south west);
+\end{tikzpicture}}
+
+% ======================================================== 06 INTERPRETATION
+\place{32.5}{20.05}{14.2}{\body
+\seclabel{06}{INTERPRETATION}
+\heading{What helped the GA?}
+We removed one operation at a time and repeated the test (5 seeds each).\par\vspace{0.3in}
+{\fontsize{27}{34}\selectfont\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{0.16in}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.6in}>{\raggedleft\arraybackslash}p{1.6in}>{\raggedleft\arraybackslash}p{1.6in}>{\raggedleft\arraybackslash}p{3.4in}@{}}
+\rowcolor{navy}{\color{white}\bfseries Method} & {\color{white}\bfseries Mean} & {\color{white}\bfseries SD} & {\color{white}\bfseries All 100 pipes} \\
+\rowcolor{rowhi}\textbf{Full GA} & \textbf{52.8} & \textbf{12.3} & \textbf{23\%} \\
+Without crossover & 55.9 & 4.9 & 29\% \\
+\rowcolor{band!60}Without elitism & 47.6 & 10.3 & 16\% \\
+Without mutation & 15.4 & 24.2 & 7\% \\
+\rowcolor{band!60}Without selection & 12.1 & 11.6 & 1\% \\
+\end{tabular}}\par\vspace{0.12in}
+{\psmall\color{soft}SD measures variation across the 5 run averages.}\par\vspace{0.3in}
+Mutation and selection drive learning; crossover and elitism barely matter. With a fixed budget,
+100 birds $\times$ 25 generations scored only 34: more generations beat a bigger population.}
+
+% ======================================================== REFERENCES
+\place{1.33}{32.05}{30.5}{%
+  {\fontsize{36}{40}\selectfont\bfseries\color{navy}References}\par\vspace{0.3in}
+  \fontsize{22}{28}\selectfont\color{ink}
+  \begin{minipage}[t]{14.2in}
+  \begin{enumerate}[label={\bfseries\color{teal}[\arabic*]}, leftmargin=0.7in, labelsep=0.2in, itemsep=0.2in, topsep=0pt]
+  \item D. Whitley. A genetic algorithm tutorial. \emph{Statistics and Computing}, 4:65--85, 1994.\weblink{https://sci2s.ugr.es/sites/default/files/files/linksInterest/Tutorials/Whitley94.pdf}{sci2s.ugr.es/.../Whitley94.pdf}
+  \item F. P. Such et al. Deep neuroevolution: genetic algorithms are a competitive alternative for training deep neural networks for reinforcement learning. arXiv:1712.06567, 2017.\weblink{https://arxiv.org/pdf/1712.06567}{arxiv.org/pdf/1712.06567}
+  \end{enumerate}\end{minipage}\hspace{0.9in}%
+  \begin{minipage}[t]{14.2in}
+  \begin{enumerate}[label={\bfseries\color{teal}[\arabic*]}, start=3, leftmargin=0.7in, labelsep=0.2in, itemsep=0.2in, topsep=0pt]
+  \item H. B. Mann, D. R. Whitney. On a test of whether one of two random variables is stochastically larger than the other. \emph{Ann. Math. Statist.}, 18(1):50--60, 1947.\weblink{https://projecteuclid.org/journalArticle/Download?urlId=10.1214\%2Faoms\%2F1177730491}{projecteuclid.org (doi:10.1214/aoms/1177730491)}
+  \item B. Ombuki-Berman, D. Bockus. COSC 3P71 lecture slides: \emph{Genetic Algorithms}; \emph{Artificial Neural Networks}. Brock University, 2026.
+  \end{enumerate}\end{minipage}}
+% QR code with its label centred to its left
+\node[anchor=north east, inner sep=0pt] (qr) at ($(current page.north east)+(-1.33in,-31.95in)$)
+  {\href{https://github.com/Moiz-code1/neuroevolution-flappy-bird}{\qrcode[height=3.0in]{https://github.com/Moiz-code1/neuroevolution-flappy-bird}}};
+\node[anchor=east, inner sep=0pt, align=right, text=navy, font=\fontsize{38}{46}\selectfont\bfseries]
+  at ($(qr.west)+(-0.4in,0)$) {Scan for\\code \& video};
+\end{tikzpicture}
+\end{document}

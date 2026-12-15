@@ -79,7 +79,7 @@ Fairness rules:
 - **Ablation:** mutation and selection are essential (score drops from 53 to 15 and 12 without them). Crossover (56) and elitism (48) made little difference.
 - **Population size:** at a fixed budget, more generations beat bigger populations (100 birds × 25 generations scored 34).
 - **Network size:** even a perceptron with no hidden layer scored 52, so the task is nearly linear.
-- **Tuning:** settings that looked best one at a time didn't hold up on new seeds (mutation 0.2: 55 → 44). Their combination didn't beat the default (42.9 vs 47.5, p = 0.68). In Stage 2 the **default config won**, so the most fitting settings are: population 50, tournament k = 3, uniform crossover 0.7, mutation rate 0.1, σ = 0.5, 2 elites, 6 hidden neurons.
+- **Tuning:** settings that looked best one at a time didn't hold up on new seeds (mutation 0.2: 55 → 44). Their combination didn't beat the default (42.9 vs 47.5, p = 0.68). On separate validation seeds the **default config won**, so the most fitting settings are: population 50, tournament k = 3, uniform crossover 0.7, mutation rate 0.1, σ = 0.5, 2 elites, 6 hidden neurons.
 - **Lesson:** GA results are noisy, so differences under about 10 pipes with 5 seeds aren't reliable. Use more seeds and separate validation and test seeds.
 
 Exact numbers are in `figures/*_table.csv` and `figures/findings.json`.
@@ -94,6 +94,7 @@ src/experiments.py   hyperparameter + ablation studies
 src/make_figures.py  graphs, tables, findings.json
 src/render.py        draws game frames
 src/make_gif.py      learning GIF + poster stills
+src/make_evolution_video.py  evolution video (figures/evolution.gif + .mp4)
 src/watch.py         live demo window (pygame)
 src/make_latex_poster.py + src/poster_template.tex   main LaTeX poster
 src/make_poster.py   backup poster PDF (reportlab)
@@ -102,20 +103,5 @@ setup_windows.bat    one-click Windows setup
 .vscode/             VS Code settings, run/debug configs and tasks
 results/runs/        one JSON per GA run (config, learning curve, test scores, best genome)
 figures/             all graphs, tables, GIF
-poster/poster.pdf    the poster
+poster/learning_to_fly_poster.pdf   the final poster (LaTeX source: poster/learning_to_fly_poster.tex)
 ```
-
-## Before printing
-
-- [ ] Fill in names, email and links at the top of `src/make_latex_poster.py` (`AUTHORS`, `EMAIL`, `WEBSITE`, `VIDEO_URL`, `CODE_URL`). Setting the URLs puts real QR codes on the poster. Or open `poster/latex/poster_latex.tex` in Overleaf and edit it there.
-- [ ] Upload `figures/learning.gif` (to GitHub or YouTube), make a QR code for the link (e.g. at qr-code-generator.com) and stick it on the poster. The "It Learns!" panel mentions it.
-- [ ] Read the Findings box and put it in your own words. Check that each number matches `figures/findings.json`.
-- [ ] Practise explaining: what a genome is, how fitness works, why random search is the baseline, and what the ablation shows.
-
-## Suggested split for presenting / understanding
-
-| Person | Explains |
-|---|---|
-| A | The game, the network, the fitness function (`game.py`, `network.py`) |
-| B | The GA: selection, crossover, mutation, elitism (`ga.py`) |
-| C | The experiments and results: sweeps, grid, ablation, tuned vs default (`experiments.py`, figures) |
